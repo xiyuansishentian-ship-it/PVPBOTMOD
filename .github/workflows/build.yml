@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o pvpbot(1).zip
+      - run: |
+          ls -la
+          unzip -o "$(ls *.zip | head -n 1)"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
